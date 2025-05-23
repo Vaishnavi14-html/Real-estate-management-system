@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Properties | Real Estate Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 5%;
+            background: #1a1a1a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .signup-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .signup-btn:hover {
+            background: #ff5252;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: #ff6b6b;
+            padding: 1rem;
+            overflow: hidden;
+            margin-top: 68px;
+        }
+
+        .scrolling-text {
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+            text-align: center;
+            color: #333;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1570129477492-45dd00304444?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .search-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 800px;
+        }
+
+        .search-options {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-options button {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            background: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-options button.active {
+            background: #ff6b6b;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .search-button {
+            padding: 1rem 2rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Property Cards */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+        }
+
+        .property-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            height: 250px;
+            background: #ddd;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .card-buttons button {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .buy-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .rent-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .social-icons img:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links {
+                align-items: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .social-icons {
+                display: flex;
+                gap: 1.5rem;
+                margin-top: 1rem;
+            }
+
+            .social-icons a {
+                color: white;
+                font-size: 1.5rem;
+                transition: color 0.3s;
+            }
+
+            .social-icons a:hover {
+                color: #ff6b6b;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PrimeProperties</div>
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="register.html">Registration</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="properties.html">Properties</a>
+        </nav>        
+        <button class="signup-btn"><a href="register.html">Sign Up</a></button>
+    </header>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="scrolling-text">
+            🏡 Exclusive Listings Available Now! • 🎉 New Properties Added Daily • 📞 Call Us: +123 456 7890
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="./seller-exi.jpg" alt="Beautiful home interior" class="hero-image" height="100%" width="100%">
+        <div class="search-container">
+            <!--div class="search-options">
+                <button class="active">Buy</button>
+                <button>Sell</button>
+                <button>Rent</button>
+            </div-->
+            <div class="search-bar">
+                <input type="text" placeholder="Enter location, property type, or keywords...">
+                <button class="search-button">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Grid -->
+    <section class="property-grid">
+        <div class="property-card">
+            <div class="card-image">
+                <img src="./bg.jpg" alt="Modern Luxury Villa">
+            </div>
+            <div class="card-content">
+                <h3>Modern Luxury Villa</h3>
+                <p>4 Bed | 3 Bath | 5600 sqft</p>
+                <p class="price">₹70,000,000</p>
+                <div class="card-buttons">
+                    <button class="buy-btn">Know More</button>
+                    <!--button class="rent-btn">Rent</button-->
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="card-image">
+                <img src="./Buyer-Reg.jpg" alt="Downtown Condo">
+            </div>
+            <div class="card-content">
+                <h3>Downtown Condo</h3>
+                <p>2 Bed | 2 Bath | 1400 sqft</p>
+                <p class="price">₹6,500,000</p>
+                <div class="card-buttons">
+                    <button class="buy-btn">Know More</button>
+                </div>
+            </div>
+        </div>
+        <div class="property-card">
+            <div class="card-image">
+                <img src="./bg7.jpeg" alt="Cottage">
+            </div>
+            <div class="card-content">
+                <h3>Mansion</h3>
+                <p>7 Bed | 5 Bath | 6000 sqft</p>
+                <p class="price">₹80,000,000</p>
+                <div class="card-buttons">
+                    <button class="buy-btn">Know More</button>
+                </div>
+            </div>
+        </div>
+        <div class="property-card">
+            <div class="card-image">
+                <img src="./Buyer-Exi.jpg" alt="Cottage">
+            </div>
+            <div class="card-content">
+                <h3>Cottage</h3>
+                <p>3 Bed | 2 Bath | 2000 sqft</p>
+                <p class="price">₹10,000,000</p>
+                <div class="card-buttons">
+                    <button class="buy-btn">Know More</button>
+                </div>
+            </div>
+        </div>
+  </section>
+             
+    <!-- Footer -->
+    <footer>
+        <div class="footer-section">
+            <h3>About PrimeProperties</h3>
+            <p>Your trusted partner in real estate since 2010. We specialize in luxury properties and personalized
+                service.</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <nav class="footer-links">
+                <a href="home.html">Home</a>
+                <a href="properties.html">Listings</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </nav>            
+        </div>
+
+        <div class="footer-section">
+            <h3>Connect With Us</h3>
+            <p>Email: info@primeproperties.com</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        </div>
+        </div>
+    </footer>
+    <script>
+        fetch("fetch_properties.php")
+            .then(response => response.json())
+            .then(data => {
+                let propertyGrid = document.querySelector(".property-grid");
+                propertyGrid.innerHTML = "";
+    
+                data.forEach(property => {
+                    propertyGrid.innerHTML += `
+                        <div class="property-card">
+                            <div class="card-image">
+                                <img src="property.jpg" alt="Property">
+                            </div>
+                            <div class="card-content">
+                                <h3>${property.title}</h3>
+                                <p>${property.location} | ${property.type}</p>
+                                <p class="price">₹${property.price}</p>
+                                <div class="card-buttons">
+                                    <button class="buy-btn">Know More</button>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+            });
+    </script>
+    </body>
+    </html>
+    
+</body>
+
+</html>

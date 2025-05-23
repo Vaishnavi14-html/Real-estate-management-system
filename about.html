@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Prime Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 5%;
+            background: #1a1a1a;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .signup-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .signup-btn:hover {
+            background: #ff5252;
+        }
+
+        /* About Us Section */
+        .about-us {
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .about-us h1 {
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .about-us p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Zig-Zag Layout */
+        .zigzag-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 5%;
+            gap: 2rem;
+        }
+
+        .zigzag-section img {
+            width: 45%;
+            border-radius: 10px;
+        }
+
+        .zigzag-section .text {
+            width: 50%;
+        }
+
+        .zigzag-section h2 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        /* Alternating Sections */
+        .zigzag-section:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .zigzag-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .zigzag-section {
+                flex-direction: column !important;
+                text-align: center;
+            }
+
+            .zigzag-section img {
+                width: 100%;
+            }
+
+            .zigzag-section .text {
+                width: 100%;
+            }
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PrimeProperties</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="registration.html">Registration</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="properties.html">Properties</a>
+        </nav>
+        <button class="signup-btn">Sign Up</button>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-us">
+        <h1>About Prime Properties</h1>
+        <p>At Prime Properties, we have been your trusted partner in real estate since 2010. Our mission is to provide
+            exceptional service and help you find your dream property.</p>
+    </section>
+
+    <div class="container mx-auto p-4">
+        <div class="flex flex-col items-center">
+            <div class="w-full flex flex-col items-center md:flex-row md:justify-between md:items-start mb-8">
+                <div class="md:w-1/2 p-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlX7yIw5RhqgMm56TV6sCSlP3LsQZxiQ73rQ&s" alt="Card 2" class="w-full shadow-lg">
+                </div>
+                <div class="md:w-1/2 p-4">
+                    <h2 class="text-2xl font-semibold mb-4">
+                        "Seamless Property Management"
+                    </h2>
+                    <p class="text-lg">
+                        PrimeProperties is a property management software that helps you manage your properties, tenants,
+                        and maintenance requests in one place. With PrimeProperties, you can easily track rent payments,
+                        communicate with tenants, and keep your properties in top condition.
+                    </p>
+                </div>
+            </div>
+            <div class="w-full flex flex-col items-center md:flex-row md:justify-between md:items-start">
+                <div class="md:w-1/2 p-4">
+                    <h2 class="text-2xl font-semibold mb-4">
+                        "Efficient Workflow for Smart Decisions"
+                    </h2>
+                    <p class="text-lg mb-4">
+                        Visualize and streamline real estate transactions using interactive dashboards and task management tools. Make informed decisions with real-time updates and insights
+                    </p>
+                </div>
+                <div class="md:w-1/2 p-4">
+                    <img src="https://thegoldenestate.in/wp-content/uploads/2023/05/The-Golden-Estate-The-Benefits-of-Living-in-a-Luxury-Residential-Society-2.jpg" alt="Card 3" class="w-full shadow-lg">
+                </div>
+                <div class="flex flex-col items-center">
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-section">
+                <h3>About PrimeProperties</h3>
+                <p>Your trusted partner in real estate since 2010. We specialize in luxury properties and
+                    personalized service.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <nav class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="registration.html">Listings</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <p>Email: <a href="mailto:info@primeproperties.com">info@primeproperties.com</a></p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdn.tailwindcss.com"></script>
+</body>
+
+</html>
