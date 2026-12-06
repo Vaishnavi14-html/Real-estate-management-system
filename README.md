@@ -1,67 +1,76 @@
 # Real Estate Management System
 
-An academic web-development project for a real-estate/property-management website. The repository contains static HTML pages, image assets, PDF design/reference files, and a small set of PHP endpoints intended to connect parts of the site to a MySQL database.
+An academic real-estate website that is being modernized in stages. The repository preserves the original HTML/PHP project and adds a separate Python/Django REST API implementation.
 
-## Repository contents
+## Project editions
 
-### Frontend
-- `home.html` — home page
-- `about.html` — about page
-- `contact.html` — contact page
-- Image assets used by the website
+### Original website (repository root)
 
-### PHP endpoints
-- `db.php` — MySQL connection configuration
-- `contact.php` — accepts contact-form submissions
-- `dashboard.php` — reads a buyer profile and interested properties from session/database data
-- `fetch_properties.php` — returns property records as JSON
+- HTML5, CSS3, JavaScript and image assets
+- PHP endpoints for contact submissions, property listing, and buyer dashboard
+- MySQL/MySQLi was the intended database layer
 
-## Technology
+The original PHP endpoints have known connection-variable inconsistencies and SQL injection risks. They are retained as historical project code and should not be exposed to the internet.
 
-- HTML
-- PHP
-- MySQL / MySQLi
-- CSS and image assets
+### Modern backend edition (`modern/`)
 
-## Local setup — preliminary
+**Technologies:** Python 3.11+, Django 5.1+, Django REST Framework, SQLite, Django ORM.
 
-The repository does not currently include a database schema or SQL seed file. The following is therefore a preliminary setup outline, not a verified one-click installation.
+Implemented features:
+- Property listing and detail API
+- Filters by property type, location, and price range
+- Property enquiry submission with validation and request throttling
+- Authenticated buyer wishlist endpoints
+- Django admin for properties, buyer profiles, wishlists, and enquiries
+- Initial database migration and automated API tests
 
-1. Install a local PHP/MySQL environment such as XAMPP.
-2. Clone or copy the repository into the web server's document root.
-3. Create the MySQL database expected by the current connection file (`Register`).
-4. Create the tables and columns referenced by the PHP endpoints. A complete schema is not yet included in this repository.
-5. Review and configure the database connection in `db.php` for your local environment.
-6. Start Apache and MySQL, then open the relevant HTML page through the local web server.
+The modern edition is a backend/API foundation. The original HTML pages are not yet connected to the Django API and have not been migrated to React or Django templates.
 
-Do not expose database credentials in committed files. Use local configuration that is excluded by Git.
+## Run the modern backend
 
-## Current implementation notes
+```bash
+cd modern
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-This repository is an academic project and has not yet been validated as a complete, secure, production-ready application.
+- API health: http://127.0.0.1:8000/api/health/
+- Property listings: http://127.0.0.1:8000/api/properties/
+- Django admin: http://127.0.0.1:8000/admin/
 
-A code review identified issues that should be resolved before relying on the PHP/database functionality:
+Run tests:
 
-- The connection file defines `$con`, while several endpoints refer to `$conn`.
-- The connection file calls the legacy `mysql_error()` function.
-- Contact-form and dashboard queries interpolate values into SQL instead of using prepared statements.
-- User-controlled output in the dashboard needs HTML escaping.
-- Database schema, seed data, and automated tests are not currently included.
+```bash
+python manage.py test
+```
 
-These are known follow-up items, not claims that the application has been fixed.
+## Repository structure
 
-## Planned improvements
+```text
+*.html, *.php        Original academic website and legacy PHP endpoints
+*.jpg, *.png, *.pdf  Existing visual assets and reference documents
+modern/
+  config/            Django settings, URLs, WSGI
+  properties/        Models, serializers, API views, admin, tests
+  requirements.txt   Python dependencies
+  manage.py          Django management entry point
+```
 
-- Add a versioned SQL schema and safe sample seed data.
-- Standardise the MySQLi connection and error handling.
-- Replace interpolated SQL with prepared statements.
-- Validate incoming form data and escape rendered output.
-- Add authentication/session checks and appropriate access controls.
-- Add setup instructions that can be followed and tested from a clean environment.
-- Add manual or automated tests for the PHP endpoints.
+## Security notes
 
-## Project status
+The legacy PHP endpoints contain known defects and SQL injection risks. The modern edition uses Django ORM and serializer validation; wishlist endpoints require authentication and contact moderation is staff-only. Before production deployment, configure a strong secret key, DEBUG=0, allowed hosts, HTTPS, secure cookies, a production database, backups, and privacy/retention controls.
 
-**Status:** Existing academic project under review and improvement.
+## Roadmap
 
-The frontend and PHP files are present, but the database setup and backend security need further work before the application can be described as fully functional.
+1. **Current:** Django property API, contact enquiries, buyer wishlists, admin, tests.
+2. Connect the existing frontend or replace it with a React/Django-template UI.
+3. Add buyer registration, login, password reset, and role-specific agent workflows.
+4. Add property submission/review, appointment scheduling, and enquiry lifecycle.
+5. Add PostgreSQL, Docker, CI, API schema documentation, and deployment.
+
+**Project status:** Original academic HTML/PHP application preserved; modern Django backend foundation added. The two editions are not yet integrated.
